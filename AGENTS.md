@@ -499,3 +499,17 @@ The final goal is a codebase containing only the complexity required to implemen
 - Verify release package identity, signing certificate, APK signature schemes, checksums, and artifact attestation before publication.
 - Preserve the protected, signed, squash-only, linear `main` change flow.
 - Run `python3 scripts/verify_ci_supply_chain.py` whenever `.github/workflows/**` or `.github/actions/**` changes.
+
+### CI/CD Continuity Policy
+
+- Pending, queued, or running GitHub Actions workflows are temporary execution states, not terminal development blockers.
+- Never terminate an otherwise productive development session solely because CI is running.
+- Continue independent high-value implementation, testing, review, or remediation while awaiting CI results.
+- Enable protected auto-merge for eligible, reviewed, and authorized pull requests.
+- Use event-driven workflows for deterministic downstream integration and release steps where appropriate.
+- When no independent work remains, use bounded, resource-efficient waiting where supported by the execution environment.
+- Resume from existing workflow results without restarting completed work.
+- Do not repeatedly poll unchanged workflow states or unnecessarily restart workflows.
+- Preserve all required checks, independent approvals, repository protections, security boundaries, full repository-wide audits, and release acceptance criteria.
+- If execution limits prevent further waiting, persist exact workflow IDs, commit SHAs, PR numbers, pending checks, and the next executable action in the canonical checkpoint.
+- Distinguish temporary CI dependencies from genuine external blockers requiring owner intervention.
